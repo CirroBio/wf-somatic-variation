@@ -467,8 +467,9 @@ workflow {
         | map { xam, xai, meta -> [ [xam, xai], "${meta.alias}/bam/${meta.type}", meta ] }
         // Transpose to have a single file per tuple
         | transpose
-        // Emit only BAMs that are processed by the wf (`src_xam` is set to null).
-        | filter( { it[2].to_align || !it[2].src_xam } )
+        // Emit only BAMs the wf aligned. Ingress also clears `src_xam` for any input on S3,
+        // so `!src_xam` would publish a copy of every unaligned input BAM read from S3.
+        | filter( { it[2].to_align } )
         // Drop the metadata; avoid literals to allow for empty channels
         | map{ it[0..1] }
         | concat(
