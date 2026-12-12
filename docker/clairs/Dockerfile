@@ -1,6 +1,6 @@
 # HKU-BAL ClairS v0.5.1 with the environment the wf_somatic_snv processes expect.
-# Build and push:
-#   docker build --platform linux/amd64 -t public.ecr.aws/cirrobio/clairs:v0.5.1-cirro.1 docker/clairs
+# Build and push (one amd64 manifest, no attestation index):
+#   docker build --platform linux/amd64 --provenance=false -t public.ecr.aws/cirrobio/clairs:v0.5.1-cirro.1 docker/clairs
 #   docker push public.ecr.aws/cirrobio/clairs:v0.5.1-cirro.1
 FROM hkubal/clairs:v0.5.1@sha256:c288cc734039e7284c197cf645b76bdae6b42c3a2d69e502ee8203b1ec777423
 
