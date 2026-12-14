@@ -176,7 +176,8 @@ process wf_build_regions {
             --output_prefix pileup \\
             --snv_min_af ${params.snv_min_af} \\
             --min_coverage ${params.min_cov} \\
-            --qual ${params.min_qual} \\
+            --snv_min_qual ${params.min_qual} \\
+            --indel_min_qual ${params.min_qual} \\
             --chunk_size 5000000 \\
             --dry_run \\
             ${bedargs} ${indels_call} ${typing_mode}
